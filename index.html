@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Mandarin script preview for n8n &amp; ElevenLabs | Henry AI Lab</title>
+<meta name="description" content="Preview Mandarin text before recording. Convert dates, percentages and abbreviations into spoken Chinese in your browser. Try the free n8n workflow for articles and RSS.">
+<meta property="og:title" content="How will this sound in Mandarin?"><meta property="og:description" content="Try an article or lesson. Check the script before using ElevenLabs credits.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8f8;color:#0b1726;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+body,button,textarea{font-family:inherit}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+header,nav,.row,.bar,.actions,.brand,footer,.lab{display:flex;align-items:center;gap:14px}header,.row,.bar,footer{justify-content:space-between}header{height:76px;border-bottom:1px solid #d9e1e4}main,header,footer{max-width:1136px;width:91%;margin:auto}
+a,button{color:inherit;text-decoration:none;cursor:pointer;font-size:14px;font-weight:600;border:0;background:none;padding:0;line-height:1.5}button:hover,a:hover{color:#00745f}a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #09997e;outline-offset:2px}
+.brand{font-size:19px;letter-spacing:-.65px;font-weight:700;gap:9px}svg{vertical-align:middle}.brand svg{background:#0b1726;border-radius:10px}#lang{border:1px solid #cdd6da;border-radius:8px;padding:5px 11px}
+.intro{padding:47px 0 30px;position:relative}.tag{color:#067262;font:600 11px/1.5 ui-monospace,monospace;letter-spacing:1.7px;text-transform:uppercase}
+h1{font-size:clamp(32px,4.35vw,57px);line-height:1.11;letter-spacing:-.05em;margin:12px 0 14px;font-weight:650}h1 em{font-weight:500;color:#087563;font-family:Georgia,serif}p{margin:0;color:#546477}.intro p{font-size:17px;max-width:72%}#wave{height:95px;width:22%;position:absolute;right:0;top:69px}
+.examples{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:0 0 14px}.examples span{font-size:13px;color:#5a6876}.examples button{font-size:13px;padding:6px 14px;border:1px solid #d4dddf;border-radius:22px;background:white}.examples [aria-pressed=true]{background:#dff6f0;border-color:#8fd6c9;color:#056353}
+.editor{display:grid;grid-template-columns:1fr 1fr;box-shadow:0 10px 35px #10233008;background:white;border:1px solid #d9e1e4;border-radius:20px;overflow:hidden}.pane{padding:23px 25px;min-width:0}.pane+ .pane{border-left:1px solid #d9e1e4;background:#f0faf7}
+.row strong{font-size:15px}.row button{color:#3e5865;font-size:13px;min-height:29px}.row button:disabled{color:#96a4b2;cursor:default}
+textarea,#out{display:block;font:400 20px/1.85 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;letter-spacing:.01em;width:100%;padding:3px;border:0;background:transparent;color:#122133;resize:none;min-height:160px;height:20vh;max-height:315px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}#out{height:20vh}mark{background:#b8efdd;color:#074d43;border-radius:4px;padding:1px 0}.bar{font-size:12px;color:#516173;border-top:1px solid #172a3c17;padding-top:13px;gap:8px}.bar span:last-child{white-space:nowrap}#note.warn{color:#983413;font-weight:600}#copy{color:#076654}#copy:disabled{color:#849b98}.strip{display:flex;gap:18px;align-items:center;justify-content:space-between;margin:24px 0 22px;background:#0b1726;color:#fff;padding:24px 28px;border-radius:18px}.strip h2{font-size:21px;margin:0 0 5px;letter-spacing:-.4px}.strip p{font-size:13px;color:#c2ccd7;max-width:475px}.actions{flex-shrink:0;gap:10px}.btn{padding:12px 18px;border:1px solid #526275;border-radius:10px;text-align:center;color:#fff}.btn:hover{color:#73efda}.primary{background:#40e0bd;color:#092b28;border-color:transparent}.primary:hover{color:#071e1c;background:#81f5d9}
+details{border-bottom:1px solid #d9e1e4;padding:13px 2px}summary{cursor:pointer;font-size:15px;font-weight:600}details p{max-width:850px;padding:12px 2px 5px;line-height:1.7}footer{font-size:12px;color:#687889;padding:24px 0 38px;align-items:start}footer a{white-space:nowrap;font-size:13px}html[lang=zh] h1{letter-spacing:-.03em}html[lang=zh] h1 em{font:inherit}html[lang=zh] .tag{letter-spacing:2px}
+@media(max-width:1010px){#wave{display:none}.intro p{max-width:none}.strip{flex-direction:column;align-items:start}.strip p{max-width:none}}
+@media(max-width:720px){header{height:62px}.brand{font-size:16px}.brand svg{width:29px;height:29px}nav{gap:11px}nav a,#lang{font-size:13px}.intro{padding:28px 0 20px}.intro p{font-size:15px}.examples{gap:6px}.examples span{display:none}.examples button{padding:6px 11px}.editor{grid-template-columns:1fr}.pane{padding:15px 17px}.pane+.pane{border-left:0;border-top:1px solid #d9e1e4}textarea,#out{height:128px;min-height:0;font-size:17px;line-height:1.7;margin:9px 0}.strip{padding:20px;margin:16px 0 8px}.actions{width:100%;flex-wrap:wrap}.btn{flex:1;min-width:116px;padding:11px 6px;font-size:13px}.strip h2{font-size:19px}.bar{font-size:11px;padding-top:9px}footer{flex-direction:column}h1{font-size:35px;text-wrap:balance}html[lang=zh] h1 em{display:block;font-size:clamp(25px,7.55vw,35px)}}
+</style></head>
+<body>
+<header><div class="brand"><svg height="35" width="35" viewBox="0 0 36 36" aria-hidden="true"><path d="M8 16v5m5-10v14m5-19v24m5-17v10m5-8v6" stroke="#43e9bb" stroke-width="2.8" stroke-linecap="round"/></svg>Henry AI Lab</div><nav><a href="https://github.com/HenryAILabHQ/n8n-mandarin-article-to-audio" target="_blank" rel="noopener">GitHub ↗︎</a><button id="lang">中文</button></nav></header>
+<main>
+<div class="intro"><div class="tag" id="tag"></div><h1><span id="title"></span><em id="accent"></em></h1><p id="intro"></p><svg viewBox="0 0 245 95" id="wave" aria-hidden="true"></svg></div>
+<div class="examples"><span id="try"></span><button id="s0"></button><button id="s1"></button><button id="s2"></button></div>
+<div class="editor">
+<section class="pane"><div class="row"><strong><label for="input" id="src"></label></strong><button id="clear"></button></div>
+<textarea id="input" lang="zh" spellcheck="false" autocomplete="off" maxlength="24000" aria-describedby="private"></textarea>
+<div class="bar"><span id="private"></span><span id="len"></span></div></section>
+<section class="pane"><div class="row"><strong id="result"></strong><button id="copy"></button></div>
+<div id="out" lang="zh" tabindex="0" aria-labelledby="result"></div>
+<div class="bar"><span id="note" role="status"></span><span id="size"></span></div></section>
+</div>
+<section class="strip"><div><h2 id="next"></h2><p id="info"></p></div><div class="actions"><a class="btn" id="hear" href="https://elevenlabs.io/voices/G7hYRdg2L7YRMnIuBwxY" target="_blank" rel="noopener"></a><a class="btn primary" id="download" href="https://github.com/HenryAILabHQ/n8n-mandarin-article-to-audio/releases/download/v1.0.0/Henry-Article-to-Audio.json"></a></div></section>
+<details><summary id="how"></summary><p id="steps"></p></details>
+<details><summary id="check"></summary><p id="limits"></p></details>
+</main><footer><span id="disclose"></span><a href="https://github.com/HenryAILabHQ/henry-mandarin-voice-starter-kit" id="dev"></a></footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const samples=['今天用电减少了12.5%。如果保持下去，一年能省多少电？','课程从2027-03-08开始，第一节课讲解 AI 如何识别语音。','这期简报提供 PDF 和 MP3 两个版本。你也可以通过 RSS 订阅。'];
+const words={
+tag:['n8n  /  Mandarin script preview','n8n  /  普通话讲稿预览'],title:['How will this read ','这段话，'],accent:['in Mandarin?','用普通话怎么读？'],
+intro:['Paste a Chinese script to check dates, percentages and abbreviations before recording.','粘贴中文讲稿，先检查日期、百分比和英文缩写的读法，再决定是否配音。'],
+try:['Try a sample','试试示例'],s0:['Percentages','百分比'],s1:['Dates','日期'],s2:['Abbreviations','英文缩写'],
+src:['Original text','原始文稿'],clear:['Clear','清空'],result:['Reading preview','朗读稿预览'],copy:['Copy script','复制讲稿'],private:['Your text stays in this browser.','文字仅在本机处理'],next:['Ready to record?','准备好配音了吗？'],info:['Hear a sample of Henry on ElevenLabs or download the n8n workflow. Recording your own MP3 requires an ElevenLabs key and credits.','可到 ElevenLabs 试听 Henry 的声音，或下载 n8n 工作流。生成自己的 MP3 需要 ElevenLabs 密钥并消耗积分。'],
+hear:['Hear Henry ↗︎','试听 Henry ↗︎'],download:['Get n8n workflow ↓','下载 n8n 工作流 ↓'],
+how:['How do I turn this script into an MP3?','如何用这段稿件生成 MP3？'],
+steps:['Download the JSON and use Import from File in a blank n8n workflow. In Configure input, paste your Chinese text into article, clear rssUrl and run preview. Check Read script preview. Connect your ElevenLabs Header Auth credential with Text to Speech permission, select speak and run once. Open Download MP3 → View to listen. Leave the clock disabled.','下载 JSON，在 n8n 新工作流中选择 Import from File。在 Configure input 的 article 里粘贴中文原文，清空 rssUrl，以 preview 运行。核对 Read script preview 后，连接有文字转语音权限的 ElevenLabs Header Auth 凭据，切换到 speak，执行一次。在 Download MP3 中点 View 试听。保持定时任务关闭。'],
+check:['What should I check before recording?','配音前还需要检查什么？'],
+limits:['This text preview follows the manual article path in workflow v1.0.0. It handles common formats, not every number or name. Check technical terms, units and figures yourself. Mandarin scripts are limited to 1,200 characters. The preview does not translate or generate audio. No API key is needed here.','此工具沿用 v1.0.0 工作流手动输入文章时的文字处理规则。只覆盖常见格式，专有名词、单位及数字请人工复核。讲稿上限 1,200 个字符。此处仅预览文字，无需密钥，不会翻译或生成音频。'],
+disclose:['Henry AI Lab provides the default voice and may earn rewards when it is used. You can switch voices in n8n.','Henry AI Lab 提供默认音色，使用时创作者可能获得收益。可在 n8n 中更换音色。'],dev:['Python & Node.js starter kit ↗︎','Python 和 Node.js 工具包 ↗︎']};
+let zh=/^zh/i.test(navigator.language),timer;
+const txt=(en,cn)=>zh?cn:en;
+function prepare(input){
+function clean(s) {
+  return String(s || '').replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ')
+    .replace(/<br\s*\/?>|<\/(?:p|div|li|h[1-6])>/gi,'\n')
+    .replace(/<\/?[a-z][^>]*>/gi,' ').replace(/&nbsp;|&#160;/gi,' ')
+    .replace(/&amp;/gi,'&').replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'")
+    .replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/[ \t]+/g,' ')
+    .replace(/[ \t]*\r?\n\s*/g,'\n').trim();
+}
+
+const src={article:clean(input)};
+if(Array.from(src.article).length<8)throw Error('short');
+if(Array.from(src.article).length>12000)throw Error('long');
+const script=src.article;
+const digits = n=>String(n).replace(/\d/g,x=>'零一二三四五六七八九'[Number(x)]);
+function integer(n){
+  if(n<10)return digits(n);
+  const tens= Math.floor(n/10);
+  return (tens>1?digits(tens):'')+'十'+(n%10?digits(n%10):'');
+}
+function date(year,month,day) {
+  const y=+year,m=+month,d=+day;
+  const test=new Date(Date.UTC(y,m-1,d));
+  if(test.getUTCFullYear()!==y || test.getUTCMonth()+1!==m || test.getUTCDate()!==d) throw Error('Invalid calendar date.');
+  return digits(year)+'年'+integer(m)+'月'+integer(d)+'日';
+}
+const text=script.normalize('NFKC')
+  .replace(/(^|[^\d])((?:19|20)\d\d)[\/.-](\d{1,2})[\/.-](\d{1,2})(?!\d)/g,(_,p,y,m,d)=>p+date(y,m,d))
+  .replace(/((?:19|20)\d\d)年(\d{1,2})月(\d{1,2})[日号]/g,(_,y,m,d)=>date(y,m,d))
+  .replace(/(^|[^\d])((?:19|20)\d\d)年/g,(_,p,y)=>p+digits(y)+'年')
+  .replace(/(^|[^\d.,+\-])(-?)(\d{1,2})(?:\.(\d+))?\s*%/g,(_,p,s,a,b)=>p+(s?'负':'')+'百分之'+integer(+a)+(b?'点'+digits(b):''))
+  .replace(/(^|[^\d])100%/g,'$1百分之一百')
+  .replace(/(\d)\s*kWh(?![a-z])/gi,'$1千瓦时')
+  .replace(/\b(AI|API|CPU|GPU|USB|RSS|PDF|MP3|SSD)\b/g,v=>v.split('').join(' '))
+  .replace(/[ \t]+/g,' ').trim();
+const characters=Array.from(text).length;
+let reason='';
+if (characters>1200) reason='Shorten to 1,200 characters or use translate mode to make a short brief.';
+if (!/[\u3400-\u9fff]/.test(text)) reason='Choose translate for an English article.';
+if (/https?:\/\/|\x60{3}|<[^>]+>|\[[^\]]{1,100}\]/i.test(text)) reason='Remove links, markup and direction tags before speech.';
+
+return {text,characters,reason};
+}
+function render(){
+ clearTimeout(timer);el('copy').textContent=txt(...words.copy);
+ const raw=el('input').value, out=el('out'), note=el('note');
+ out.replaceChildren();el('size').textContent='';el('copy').disabled=true;
+ el('len').textContent=Array.from(raw).length+txt(' chars',' 字');
+ samples.forEach((s,i)=>el('s'+i).setAttribute('aria-pressed',String(raw===s)));
+ note.className='warn';
+ if(!raw.trim()){note.textContent=txt('Paste Chinese text to begin.','请粘贴中文原文。');note.className='';return}
+ try{
+ const {text,characters,reason}=prepare(raw);
+ const exp=/负?百分之[一二三四五六七八九十零百点]+|[零一二三四五六七八九]{4}年(?:[一二三四五六七八九十]+月[一二三四五六七八九十]+日)?|千瓦时|\b(?:A I|A P I|C P U|G P U|U S B|R S S|P D F|M P 3|S S D)\b/g;
+ let pos=0;
+ for(const m of text.matchAll(exp)){out.append(text.slice(pos,m.index));const tag=document.createElement('mark');tag.textContent=m[0];out.append(tag);pos=m.index+m[0].length}
+ out.append(text.slice(pos));el('size').textContent=characters+' / 1,200';
+ if(reason){note.textContent=reason.startsWith('Shorten')?txt('Shorten to 1,200 characters.','请缩短到 1,200 字以内。'):reason.startsWith('Choose')?txt('Use Chinese text for this preview.','请使用中文稿件。'):txt('Remove links and direction tags.','请移除网址和提示标签。');return}
+ note.className='';note.textContent=txt('Check names and numbers.','请复核人名和数字。');el('copy').disabled=false;
+ }catch(e){note.textContent=e.message==='short'?txt('Enter at least 8 characters.','请至少输入 8 个字符。'):e.message==='long'?txt('Select up to 12,000 characters.','原文最多 12,000 个字符。'):txt('Check the calendar date.','请检查日期是否有效。')}
+}
+function ui(){
+ document.documentElement.lang=zh?'zh':'en';el('lang').textContent=txt('中文','English');
+ for(const [id,w] of Object.entries(words))el(id).textContent=txt(...w);
+ el('input').placeholder=txt('Paste Chinese text here…','在这里粘贴中文文稿…');render()
+}
+el('lang').onclick=()=>{zh=!zh;ui()};
+samples.forEach((s,i)=>el('s'+i).onclick=()=>{el('input').value=s;render()});
+el('input').oninput=render;el('clear').onclick=()=>{el('input').value='';render();el('input').focus()};
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('out').textContent);el('copy').textContent=txt('Copied ✓','已复制 ✓')}catch{const r=document.createRange();r.selectNodeContents(el('out'));let s=window.getSelection();s.removeAllRanges();s.addRange(r);el('copy').textContent=txt('Select Copy','请手动复制')}timer=setTimeout(()=>el('copy').textContent=txt(...words.copy),2100)};
+for(let i=0;i<49;i++){const x=i/48,h=2+40*(Math.exp(-70*(x-.28)**2)+.7*Math.exp(-55*(x-.68)**2))*(.23+.77*Math.abs(Math.sin(1.23*i)));const l=document.createElementNS('http://www.w3.org/2000/svg','path');l.setAttribute('d','M'+(i*5+2)+' '+(47-h)+'v'+(2*h));l.setAttribute('stroke',i<24?'#0b7568':'#26b599');l.setAttribute('stroke-width','3');l.setAttribute('stroke-linecap','round');el('wave').append(l)}
+el('input').value=samples[0];ui()
+</script></body></html>
