@@ -1,5 +1,7 @@
 # Mandarin audio from articles and RSS
 
+**[Try the live preview · 在线试用](https://henryailabhq.github.io/n8n-mandarin-article-to-audio/)** — Check your own Chinese text in the browser. No installation or API key required.
+
 **[Download the n8n workflow · v1.0.0](https://github.com/HenryAILabHQ/n8n-mandarin-article-to-audio/releases/download/v1.0.0/Henry-Article-to-Audio.json)** · [Hear Henry in Mandarin](https://elevenlabs.io/voices/G7hYRdg2L7YRMnIuBwxY) · [Python & Node.js starter kit](https://github.com/HenryAILabHQ/henry-mandarin-voice-starter-kit)
 
 **Try a pronunciation check.** Paste `今天用电减少了12.5%。` into `article`, leave `rssUrl` empty and run `preview`. Look for `今天用电减少了百分之十二点五。` in the script. No API key is needed for this step. Switch to `speak` only when you are ready to use ElevenLabs credits.
