@@ -1,5 +1,11 @@
 # Mandarin audio from articles and RSS
 
+**[Download the n8n workflow · v1.0.0](https://github.com/HenryAILabHQ/n8n-mandarin-article-to-audio/releases/download/v1.0.0/Henry-Article-to-Audio.json)** · [Hear Henry in Mandarin](https://elevenlabs.io/voices/G7hYRdg2L7YRMnIuBwxY) · [Python & Node.js starter kit](https://github.com/HenryAILabHQ/henry-mandarin-voice-starter-kit)
+
+**Try a pronunciation check.** Paste `今天用电减少了12.5%。` into `article`, leave `rssUrl` empty and run `preview`. Look for `今天用电减少了百分之十二点五。` in the script. No API key is needed for this step. Switch to `speak` only when you are ready to use ElevenLabs credits.
+
+**中文上手**　下载上方 JSON，在 n8n 里选择 **Import from File**。先用 `preview` 检查数字读法，确认后再切换到 `speak` 配音。打开 **Download MP3 → View** 即可试听。
+
 Turn a short Chinese lesson into an MP3, or make a Mandarin audio brief from an English article. The workflow selects one item, prepares a script, checks the audio response and optionally saves it to Google Drive. It uses [Henry](https://elevenlabs.io/voices/G7hYRdg2L7YRMnIuBwxY) with Eleven v4. You can replace the voice ID in the speech URL with another accessible Mandarin voice.
 
 **[Open the n8n workflow JSON](Henry-Article-to-Audio.json)** · [ElevenLabs speech API](https://elevenlabs.io/docs/api-reference/text-to-speech/convert) · [n8n import help](https://docs.n8n.io/workflows/export-import/)
