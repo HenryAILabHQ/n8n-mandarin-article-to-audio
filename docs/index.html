@@ -1,74 +1,151 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>Mandarin script preview for n8n &amp; ElevenLabs | Henry AI Lab</title>
-<meta name="description" content="Preview Mandarin text before recording. Convert dates, percentages and abbreviations into spoken Chinese in your browser. Try the free n8n workflow for articles and RSS.">
-<meta property="og:title" content="How will this sound in Mandarin?"><meta property="og:description" content="Try an article or lesson. Check the script before using ElevenLabs credits.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#091622">
+<title>Mandarin voice studio · 免费中文讲稿校对与分章 | Henry AI Lab</title>
+<meta name="description" content="Hear Henry in Mandarin. Check Chinese scripts and split chapters locally for tech explainers, courses, articles and ads. Download the free n8n workflow for ElevenLabs.">
+<meta property="og:title" content="Henry AI Lab · Mandarin voice studio">
+<meta property="og:description" content="Listen to Henry, preview your Chinese script and make chapter-by-chapter voiceovers with n8n. 免费校稿、分章，试听 Henry 普通话配音。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23091622'/%3E%3Cpath d='M7 15v6m5-11v16m6-21v26m6-21v16m5-11v6' stroke='%235bf0c6' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f8f8;color:#0b1726;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
-body,button,textarea{font-family:inherit}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
-header,nav,.row,.bar,.actions,.brand,footer,.lab{display:flex;align-items:center;gap:14px}header,.row,.bar,footer{justify-content:space-between}header{height:76px;border-bottom:1px solid #d9e1e4}main,header,footer{max-width:1136px;width:91%;margin:auto}
-a,button{color:inherit;text-decoration:none;cursor:pointer;font-size:14px;font-weight:600;border:0;background:none;padding:0;line-height:1.5}button:hover,a:hover{color:#00745f}a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #09997e;outline-offset:2px}
-.brand{font-size:19px;letter-spacing:-.65px;font-weight:700;gap:9px}svg{vertical-align:middle}.brand svg{background:#0b1726;border-radius:10px}#lang{border:1px solid #cdd6da;border-radius:8px;padding:5px 11px}
-.intro{padding:47px 0 30px;position:relative}.tag{color:#067262;font:600 11px/1.5 ui-monospace,monospace;letter-spacing:1.7px;text-transform:uppercase}
-h1{font-size:clamp(32px,4.35vw,57px);line-height:1.11;letter-spacing:-.05em;margin:12px 0 14px;font-weight:650}h1 em{font-weight:500;color:#087563;font-family:Georgia,serif}p{margin:0;color:#546477}.intro p{font-size:17px;max-width:72%}#wave{height:95px;width:22%;position:absolute;right:0;top:69px}
-.examples{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:0 0 14px}.examples span{font-size:13px;color:#5a6876}.examples button{font-size:13px;padding:6px 14px;border:1px solid #d4dddf;border-radius:22px;background:white}.examples [aria-pressed=true]{background:#dff6f0;border-color:#8fd6c9;color:#056353}
-.editor{display:grid;grid-template-columns:1fr 1fr;box-shadow:0 10px 35px #10233008;background:white;border:1px solid #d9e1e4;border-radius:20px;overflow:hidden}.pane{padding:23px 25px;min-width:0}.pane+ .pane{border-left:1px solid #d9e1e4;background:#f0faf7}
-.row strong{font-size:15px}.row button{color:#3e5865;font-size:13px;min-height:29px}.row button:disabled{color:#96a4b2;cursor:default}
-textarea,#out{display:block;font:400 20px/1.85 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;letter-spacing:.01em;width:100%;padding:3px;border:0;background:transparent;color:#122133;resize:none;min-height:160px;height:20vh;max-height:315px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}#out{height:20vh}mark{background:#b8efdd;color:#074d43;border-radius:4px;padding:1px 0}.bar{font-size:12px;color:#516173;border-top:1px solid #172a3c17;padding-top:13px;gap:8px}.bar span:last-child{white-space:nowrap}#note.warn{color:#983413;font-weight:600}#copy{color:#076654}#copy:disabled{color:#849b98}.strip{display:flex;gap:18px;align-items:center;justify-content:space-between;margin:24px 0 22px;background:#0b1726;color:#fff;padding:24px 28px;border-radius:18px}.strip h2{font-size:21px;margin:0 0 5px;letter-spacing:-.4px}.strip p{font-size:13px;color:#c2ccd7;max-width:475px}.actions{flex-shrink:0;gap:10px}.btn{padding:12px 18px;border:1px solid #526275;border-radius:10px;text-align:center;color:#fff}.btn:hover{color:#73efda}.primary{background:#40e0bd;color:#092b28;border-color:transparent}.primary:hover{color:#071e1c;background:#81f5d9}
-details{border-bottom:1px solid #d9e1e4;padding:13px 2px}summary{cursor:pointer;font-size:15px;font-weight:600}details p{max-width:850px;padding:12px 2px 5px;line-height:1.7}footer{font-size:12px;color:#687889;padding:24px 0 38px;align-items:start}footer a{white-space:nowrap;font-size:13px}html[lang=zh] h1{letter-spacing:-.03em}html[lang=zh] h1 em{font:inherit}html[lang=zh] .tag{letter-spacing:2px}
-@media(max-width:1010px){#wave{display:none}.intro p{max-width:none}.strip{flex-direction:column;align-items:start}.strip p{max-width:none}}
-@media(max-width:720px){header{height:62px}.brand{font-size:16px}.brand svg{width:29px;height:29px}nav{gap:11px}nav a,#lang{font-size:13px}.intro{padding:28px 0 20px}.intro p{font-size:15px}.examples{gap:6px}.examples span{display:none}.examples button{padding:6px 11px}.editor{grid-template-columns:1fr}.pane{padding:15px 17px}.pane+.pane{border-left:0;border-top:1px solid #d9e1e4}textarea,#out{height:128px;min-height:0;font-size:17px;line-height:1.7;margin:9px 0}.strip{padding:20px;margin:16px 0 8px}.actions{width:100%;flex-wrap:wrap}.btn{flex:1;min-width:116px;padding:11px 6px;font-size:13px}.strip h2{font-size:19px}.bar{font-size:11px;padding-top:9px}footer{flex-direction:column}h1{font-size:35px;text-wrap:balance}html[lang=zh] h1 em{display:block;font-size:clamp(25px,7.55vw,35px)}}
-</style></head>
+*{box-sizing:border-box} :root{--navy:#091622;--ink:#102338;--dim:#536679;--line:#d8e2e6;--teal:#006958;--mint:#57edc5;--soft:#dcf8ef}
+body{margin:0;color:var(--ink);background:#f3f7f8;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+button,a,input,textarea{font:inherit;color:inherit}button,a{touch-action:manipulation;cursor:pointer}button{border:0;padding:0;background:none;font-weight:600}a{text-decoration:none}button:disabled{cursor:default;opacity:.43}
+button:not(:disabled):hover,a:hover{filter:brightness(.92)}a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #159db3;outline-offset:3px}header :focus-visible{outline-color:var(--mint)}
+svg{vertical-align:middle;flex-shrink:0}.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+.wrap{width:min(1136px,91%);margin:auto}header{background:radial-gradient(ellipse 42% 87% at 77% 66%,#10343e,transparent),var(--navy);color:white;overflow:hidden}
+nav,.row,.tools,.tabs,.links,.brand,.btn,.heads,.listen,.end,.group{display:flex;align-items:center;gap:12px}nav,.row,.heads,.end{justify-content:space-between}
+nav{height:74px;border-bottom:1px solid #ffffff20}.brand{font-size:20px;font-weight:680;letter-spacing:-.65px;gap:9px}.brand svg{width:32px;color:var(--mint)}
+.links{gap:26px;font-size:14px;color:#d5e5eb}.links button{border:1px solid #ffffff50;border-radius:8px;min-width:64px;padding:6px 12px;color:white}
+.hero{display:grid;grid-template-columns:1fr .94fr;gap:6%;align-items:center;padding:42px 0 48px}.eyebrow,.meta{font-size:11px;letter-spacing:.14em;font-weight:700;text-transform:uppercase}.eyebrow{color:var(--mint);display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:22px;height:1px;background:currentColor}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,4vw,55px);letter-spacing:-.048em;line-height:1.1;margin:14px 0 15px}html:lang(zh) h1{letter-spacing:-.04em;line-height:1.22}
+.lead{color:#bed0da;max-width:495px;font-size:16px}.tools{margin-top:24px;flex-wrap:wrap}
+.btn{border-radius:9px;min-height:44px;padding:10px 17px;font-size:14px;font-weight:650;gap:8px;justify-content:center;line-height:1.35}.btn:hover{text-decoration:none}.mint{background:var(--mint);color:#082a29}.dark{background:var(--navy);color:white}.outline{border:1px solid #ffffff55;color:#fff}.outline:hover,.links button:hover{background:#ffffff12}
+.player{min-width:0;position:relative;padding:17px 0 8px}.player .meta{color:#c0dfdd;display:flex;align-items:center;gap:9px}.player .meta:before{content:"";height:7px;width:7px;border-radius:50%;background:var(--mint)}
+.time{font:13px ui-monospace,monospace;color:#c0d9dd;font-variant-numeric:tabular-nums}.art{width:100%;height:124px;display:block;overflow:visible}
+.listen{gap:15px}.play{width:50px;height:50px;border-radius:50%;background:var(--mint);display:grid;place-items:center;flex:none;color:var(--navy)}.play svg{height:23px;width:23px;fill:currentColor}.listen strong{display:block;font-size:16px;line-height:1.4}.listen a{font-size:13px;color:var(--mint)}.quote{font-size:13px;color:#c8d8de;margin:12px 0 0;letter-spacing:.01em}
+main{padding:34px 0 0}.heads{gap:15px;flex-wrap:wrap}h2{font-size:25px;line-height:1.25;letter-spacing:-.03em}.local{font-size:13px;color:var(--dim);display:flex;align-items:center;gap:6px}.local .ic{width:16px;color:var(--teal)}
+.tabs{gap:7px;flex-wrap:wrap;margin:18px 0 14px}.tabs button{border:1px solid var(--line);border-radius:22px;background:white;font-size:14px;padding:8px 16px;display:flex;align-items:center;gap:8px;justify-content:center}
+.tabs [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.tabs [aria-pressed=true] svg{color:var(--mint)}
+.work{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 25px #18324006;overflow:hidden}
+.panes{display:grid;grid-template-columns:1fr 1fr}.pane{padding:18px 22px 13px;min-width:0;display:flex;flex-direction:column}.pane+.pane{background:#fbfdfd;border-left:1px solid var(--line)}
+.pane>.row{min-height:32px;gap:6px}.pane .row button{font-size:13px;padding:5px 2px;color:var(--teal);white-space:nowrap;display:inline-flex;gap:5px;align-items:center}.pane .row button:hover{text-decoration:underline}.group{gap:12px}
+textarea,#out{font:16px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;display:block;width:100%;height:172px;border:0;padding:1px 6px 1px 0;margin:13px 0 14px;color:#1e3446;background:transparent;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;resize:none;scrollbar-width:thin}textarea::placeholder{color:#758391}
+#out p+p{margin-top:16px}#out b{display:block;font:600 11px/1.4 ui-monospace,monospace;color:var(--teal);margin:0 0 5px;letter-spacing:.04em}
+mark{color:#005e50;background:var(--soft);border-radius:4px;padding:1px 2px}
+.bar{border-top:1px solid #e5ecef;padding-top:11px;margin-top:auto;font-size:12px;color:var(--dim);display:flex;gap:8px;align-items:baseline;justify-content:space-between}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+#notice{padding:12px 20px;background:#fff1db;color:#743908;border-top:1px solid #eed8b3;font-size:14px}#notice:empty{display:none}
+.route{padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line)}.route p,.muted{color:var(--dim);font-size:14px}.route .btn{flex:none}
+.how{padding:18px 0 32px}.how summary{font-weight:600;cursor:pointer;color:var(--teal);font-size:14px;min-height:33px}.how ol{max-width:840px;line-height:1.75;padding-left:24px;margin:5px 0 10px}.how li{margin-bottom:10px}code{color:var(--teal);background:#e1efed;padding:1px 4px;border-radius:4px;font-size:.94em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}.card{border-radius:14px;background:#fff;padding:22px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;gap:11px}
+.card:hover{border-color:#80b3ac;text-decoration:none;filter:none}.card>.ic{width:26px;height:26px;color:var(--teal)}.card h3{font-size:18px;line-height:1.3;letter-spacing:-.02em}.card span{margin-top:auto;padding-top:6px;font-size:14px;font-weight:650;color:var(--teal)}
+.end{border-top:1px solid var(--line);margin-top:36px;padding:22px 0 32px;color:var(--dim);font-size:13px;flex-wrap:wrap}.end a{color:var(--teal);font-weight:600}.end .group{flex-wrap:wrap;gap:18px}
+[hidden]{display:none!important}
+@media(max-width:900px){.hero{grid-template-columns:1.06fr 1fr;gap:4%}.tools{gap:8px}.tools .btn{font-size:13px;padding:9px 10px}.pane{padding:15px}.pane>.row{flex-wrap:wrap}.bar{flex-wrap:wrap}.cards{gap:10px}.card{padding:16px}.player .meta{font-size:10px}.time{font-size:11px}}
+@media(max-width:760px){.wrap{width:90%}nav{height:60px}.brand{font-size:17px;gap:6px}.brand svg{width:27px}.links{gap:13px;font-size:13px}.links button{padding:5px 8px;min-width:48px}.navstudio{display:none}.hero{display:block;padding:27px 0}.lead{font-size:15px}.tools{margin-top:19px}.player{padding:22px 0 0}.art{height:79px}.play{width:44px;height:44px}.quote{font-size:12px;margin:7px 0 0}.listen{gap:12px}.listen strong{font-size:15px}h1{font-size:clamp(30px,8.3vw,43px);margin:11px 0}main{padding-top:26px}.heads{gap:7px;display:grid}h2{font-size:22px}.tabs{display:grid;grid-template-columns:1fr 1fr;margin:15px 0 12px}.tabs button{font-size:13px;padding:9px 5px;gap:6px}.panes,.cards{grid-template-columns:1fr}.pane+.pane{border:0;border-top:1px solid var(--line)}textarea{height:177px}#out{height:auto;min-height:120px;max-height:310px}.route{align-items:stretch;flex-direction:column;padding:16px}.pane .row{font-size:14px}.pane .group{gap:9px}.pane .row button{font-size:13px}.card{display:grid;grid-template-columns:auto 1fr;gap:6px 12px}.card>.ic{grid-row:1/4}.card span,.card p{grid-column:2}.card h3{font-size:16px}.how{padding-bottom:24px}.end{margin-top:25px}.end .group{gap:11px}}
+@media(max-width:370px){.links{gap:9px}.brand{font-size:15px}.tools .btn{font-size:12px;padding:8px}.tabs button{font-size:12px}.group{flex-wrap:wrap}.quote{font-size:11px}}
+</style>
+</head>
 <body>
-<header><div class="brand"><svg height="35" width="35" viewBox="0 0 36 36" aria-hidden="true"><path d="M8 16v5m5-10v14m5-19v24m5-17v10m5-8v6" stroke="#43e9bb" stroke-width="2.8" stroke-linecap="round"/></svg>Henry AI Lab</div><nav><a href="https://github.com/HenryAILabHQ/n8n-mandarin-article-to-audio" target="_blank" rel="noopener">GitHub ↗︎</a><button id="lang">中文</button></nav></header>
-<main>
-<div class="intro"><div class="tag" id="tag"></div><h1><span id="title"></span><em id="accent"></em></h1><p id="intro"></p><svg viewBox="0 0 245 95" id="wave" aria-hidden="true"></svg></div>
-<div class="examples"><span id="try"></span><button id="s0"></button><button id="s1"></button><button id="s2"></button></div>
-<div class="editor">
-<section class="pane"><div class="row"><strong><label for="input" id="src"></label></strong><button id="clear"></button></div>
-<textarea id="input" lang="zh" spellcheck="false" autocomplete="off" maxlength="24000" aria-describedby="private"></textarea>
-<div class="bar"><span id="private"></span><span id="len"></span></div></section>
-<section class="pane"><div class="row"><strong id="result"></strong><button id="copy"></button></div>
-<div id="out" lang="zh" tabindex="0" aria-labelledby="result"></div>
-<div class="bar"><span id="note" role="status"></span><span id="size"></span></div></section>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="wave" viewBox="0 0 32 32"><path d="M3 14v4m6-10v16m7-21v26m7-21v16m6-10v4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="vid" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+<symbol id="tech" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3m4 4h3m-3 6h3M9 19v3m6-3v3M2 9h3m-3 6h3M9 9h6v6H9z"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 12h6m-6 4h5M14 3v5h5"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m5-8v12m4-16v20m4-16v12m5-8v4"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="clone" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+</svg>
+<header><div class="wrap">
+<nav><div class="brand"><svg aria-hidden="true"><use href="#wave"/></svg>Henry AI Lab</div>
+<div class="links"><a class="navstudio" href="#templates" data-z="配音模板">Templates</a><a href="https://github.com/HenryAILabHQ/n8n-mandarin-article-to-audio" target="_blank" rel="noopener">GitHub ↗︎</a><button id="lang">中文</button></div></nav>
+<div class="hero"><div>
+<div class="eyebrow" data-z="免费校稿 · n8n 分章预览版">Free script preview · n8n pre-release</div>
+<h1 data-z="普通话配音工作台">Mandarin voice studio</h1>
+<p class="lead" data-z="检查数字、日期和缩写的读法，用空行分章。下载免费 n8n 工作流，用 ElevenLabs 积分录制 MP3。">Check your Chinese script and split it into chapters for free. Record MP3s in n8n with ElevenLabs credits.</p>
+<div class="tools">
+<a class="btn mint" id="download" href="https://github.com/HenryAILabHQ/n8n-mandarin-article-to-audio/releases/download/chapters-v2.1/Henry-Mandarin-Chapters-v2.1-n8n3.json"><svg class="ic"><use href="#down"/></svg><span data-z="下载 n8n 分章版 v2.1">Get n8n workflow v2.1</span></a>
+<a class="btn outline" href="https://youtu.be/AtwPKuPiK9E" target="_blank" rel="noopener"><svg class="ic"><use href="#vid"/></svg><span data-z="64 秒教程">64s tutorial</span></a></div></div>
+<div class="player">
+<div class="row"><div class="meta" data-z="Henry V4 · 普通话样音">Henry V4 · Voice sample</div><span class="time" id="clock">0:00 / 0:05</span></div>
+<svg class="art" aria-hidden="true" viewBox="0 0 530 135" preserveAspectRatio="none"><defs><linearGradient id="shine"><stop stop-color="#36cbd9" stop-opacity="0"/><stop offset=".19" stop-color="#59afff"/><stop offset=".44" stop-color="#6bfce1"/><stop offset=".69" stop-color="#4aefbb"/><stop offset=".85" stop-color="#57e9e5"/><stop offset="1" stop-color="#73e1ff" stop-opacity="0"/></linearGradient></defs><g id="lines" fill="none" stroke="url(#shine)"></g><line id="cursor" x1="0" x2="0" y1="12" y2="123" stroke="#fff" opacity=".85" visibility="hidden"/></svg>
+<audio id="clip" src="henry-course-preview.mp3" preload="none"></audio>
+<div class="listen"><button class="play" id="play" aria-label="Play sample"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="shape" d="M7 4L20 12 7 20Z"/></svg></button><div><strong id="listenTitle">Play course sample</strong><a href="https://elevenlabs.io/voices/G7hYRdg2L7YRMnIuBwxY" target="_blank" rel="noopener" data-z="在 ElevenLabs 使用 Henry ↗︎">Use Henry on ElevenLabs ↗︎</a></div></div>
+<p class="quote" lang="zh">“一份中文讲义，怎样变成可以分章收听的普通话课程？”</p>
+</div></div></div></header>
+<main class="wrap">
+<noscript>Enable JavaScript to check scripts. 请启用 JavaScript 后校稿。</noscript>
+<section id="studio">
+<div class="heads"><h2 data-z="免费讲稿预览">Script preview</h2><span class="local"><svg class="ic"><use href="#lock"/></svg><span data-z="仅在浏览器处理文字，无需密钥">Text stays in this browser. No API key needed.</span></span></div>
+<div class="tabs" role="group" aria-label="Examples">
+<button data-id="tech"><svg class="ic"><use href="#tech"/></svg><span data-z="科技解说">Tech explainer</span></button>
+<button data-id="courses"><svg class="ic"><use href="#book"/></svg><span data-z="长篇课程">Course</span></button>
+<button data-id="articles"><svg class="ic"><use href="#file"/></svg><span data-z="有声文章">Article</span></button>
+<button data-id="ads"><svg class="ic"><use href="#vid"/></svg><span data-z="商业广告">Commercial</span></button>
 </div>
-<section class="strip"><div><h2 id="next"></h2><p id="info"></p></div><div class="actions"><a class="btn" id="hear" href="https://elevenlabs.io/voices/G7hYRdg2L7YRMnIuBwxY" target="_blank" rel="noopener"></a><a class="btn primary" id="download" href="https://github.com/HenryAILabHQ/n8n-mandarin-article-to-audio/releases/download/v1.0.0/Henry-Article-to-Audio.json"></a></div></section>
-<details><summary id="how"></summary><p id="steps"></p></details>
-<details><summary id="check"></summary><p id="limits"></p></details>
-</main><footer><span id="disclose"></span><a href="https://github.com/HenryAILabHQ/henry-mandarin-voice-starter-kit" id="dev"></a></footer>
+<div class="work">
+<div class="panes">
+<div class="pane"><div class="row"><label for="input"><strong data-z="中文原稿">Chinese script</strong></label><div class="group"><button id="undo" hidden data-z="恢复原稿">Restore text</button><button id="clear" data-z="清空">Clear</button></div></div>
+<textarea id="input" lang="zh" spellcheck="false" autocomplete="off" placeholder="Paste a Chinese script"></textarea>
+<div class="bar"><span data-z="空行分章，超长段落自动拆分">Leave a blank line between chapters.</span><span class="num" id="size"></span></div></div>
+<div class="pane"><div class="row"><strong id="read" data-z="朗读稿">Reading preview</strong><div class="group">
+<button id="save"><svg class="ic"><use href="#down"/></svg>TXT</button><button id="copy"><svg class="ic"><use href="#clone"/></svg><span id="copyText">Copy all</span></button></div></div>
+<div id="out" tabindex="0" lang="zh" aria-labelledby="read"></div>
+<div class="bar"><span id="sum" aria-live="polite"></span><span class="num" id="len"></span></div></div></div>
+<div id="notice" role="status"></div>
+<div class="route"><div><strong id="use"></strong><p id="tip"></p></div><a class="btn dark" id="go" target="_blank" rel="noopener"></a></div>
+</div>
+<details class="how" id="guide"><summary data-z="如何用 n8n 试录一章、补录或打包下载？">How do I record a chapter or download all MP3s?</summary>
+<ol>
+<li data-z="下载 v2.1 预览版 JSON，在 n8n 空白工作流中选择 Import from File。模板和文字预览免费，配音需要你自己的 ElevenLabs 密钥和积分。">Download the v2.1 pre-release JSON and choose Import from File in a blank n8n workflow. The workflow and text preview are free. Recording requires your own ElevenLabs key and credits.</li>
+<li data-z="打开 Configure input，将中文原稿贴入 article，清空 rssUrl，保持 mode 为 preview。运行后到 Review chapters 核对读音与章号。每批最多 12 章，每章最多 1,000 字符。请人工复核数字、单位、专有名词。">In Configure input, paste the original script into article, clear rssUrl and run in preview mode. Check Review chapters for names, numbers and units. Up to 12 chapters per batch with 1,000 characters each.</li>
+<li data-z="将 Review chapters 的完整 approvedText 复制到 Configure input 的同名字段。在 Synthesize with Henry V4 中连接拥有文字转语音权限的 Header Auth 凭据，名称为 xi-api-key。请勿把密钥粘贴到讲稿。">Copy the full approvedText from Review chapters to the matching field in Configure input. In Synthesize with Henry V4 connect a Header Auth credential named xi-api-key with Text to Speech permission. Keep keys out of scripts.</li>
+<li data-z="设 onlyChapter 为 1，mode 改为 speak，先试录第一章。改稿后重新预览并更新 approvedText，填入要补录的章号。0 表示全部重新生成。maxCharacters 默认 3,000，限制字符数，不限制积分。每次录制都可能扣费。">Set onlyChapter to 1 and mode to speak to try chapter one. After edits, preview again, refresh approvedText and select the chapter to replace. 0 records all chapters again. The default maxCharacters of 3,000 limits characters, not credits. Each recording can incur charges.</li>
+<li data-z="在 Download ZIP 的 Binary 面板下载压缩包。预览模式包含讲稿和清单，录音模式另含所选章节 MP3。">Download the ZIP from the Binary panel of Download ZIP. Preview includes text files and a manifest. Speech mode adds MP3s for selected chapters.</li>
+</ol>
+<a href="https://github.com/HenryAILabHQ/n8n-mandarin-article-to-audio/releases/tag/chapters-v2.1" target="_blank" rel="noopener" data-z="查看 v2.1 预览版说明 ↗︎">Read v2.1 pre-release notes ↗︎</a></details>
+</section>
+<section id="templates"><div class="heads"><h2 data-z="ElevenLabs 配音模板">ElevenLabs templates</h2><p class="muted" data-z="可通过链接打开。生成作品消耗积分，请先查看平台预估。">Open by link. Check the credit estimate before generating.</p></div>
+<div class="cards">
+<a class="card" href="https://elevenlabs.io/app/templates/It0ozLDE62FfogpIf5iT" target="_blank" rel="noopener"><svg class="ic"><use href="#sound"/></svg><h3 data-z="普通话微课与科技解说">Mandarin Educational Narrator</h3><p class="muted" data-z="将中英文笔记整理成中文讲稿，核对后用 Henry 录制 MP3。">Turn Chinese or English notes into a short Mandarin lesson. Review the script and record an MP3.</p><span data-z="打开教育模板 ↗︎">Open narrator ↗︎</span></a>
+<a class="card" href="https://elevenlabs.io/app/templates/yaL8BrCLQPa2yKaCqjjn" target="_blank" rel="noopener"><svg class="ic"><use href="#vid"/></svg><h3>Henry Lip Sync</h3><p class="muted" data-z="将英文口播转为普通话视频，校对双语字幕并同步口型。">Dub an English video in Mandarin with lip sync and bilingual subtitles.</p><span data-z="打开视频模板 ↗︎">Open lip sync ↗︎</span></a>
+<a class="card" href="https://elevenlabs.io/app/templates/3EKcZd1ZfpimvoEZhIGP" target="_blank" rel="noopener"><svg class="ic"><use href="#tech"/></svg><h3>Henry Ad Studio</h3><p class="muted" data-z="用产品和场景创作 15 秒概念广告，搭配配乐及中英字幕。">Create a 15-second product ad with Mandarin narration, music and bilingual captions.</p><span data-z="打开广告模板 ↗︎">Open ad studio ↗︎</span></a>
+</div></section>
+</main>
+<footer class="wrap end"><span data-z="使用 Henry 音色时，Henry AI Lab 可能获得分成。">Henry AI Lab may earn royalties when you use the Henry voice.</span><div class="group"><a href="https://github.com/HenryAILabHQ/henry-mandarin-voice-starter-kit">Python &amp; Node.js ↗︎</a><a href="https://github.com/HenryAILabHQ/n8n-mandarin-article-to-audio/releases/tag/v1.0.0" data-z="旧版 v1 ↗︎">Legacy v1 ↗︎</a></div></footer>
 <script>
 'use strict';
-const el=id=>document.getElementById(id);
-const samples=['今天用电减少了12.5%。如果保持下去，一年能省多少电？','课程从2027-03-08开始，第一节课讲解 AI 如何识别语音。','这期简报提供 PDF 和 MP3 两个版本。你也可以通过 RSS 订阅。'];
-const words={
-tag:['n8n  /  Mandarin script preview','n8n  /  普通话讲稿预览'],title:['How will this read ','这段话，'],accent:['in Mandarin?','用普通话怎么读？'],
-intro:['Paste a Chinese script to check dates, percentages and abbreviations before recording.','粘贴中文讲稿，先检查日期、百分比和英文缩写的读法，再决定是否配音。'],
-try:['Try a sample','试试示例'],s0:['Percentages','百分比'],s1:['Dates','日期'],s2:['Abbreviations','英文缩写'],
-src:['Original text','原始文稿'],clear:['Clear','清空'],result:['Reading preview','朗读稿预览'],copy:['Copy script','复制讲稿'],private:['Your text stays in this browser.','文字仅在本机处理'],next:['Ready to record?','准备好配音了吗？'],info:['Hear a sample of Henry on ElevenLabs or download the n8n workflow. Recording your own MP3 requires an ElevenLabs key and credits.','可到 ElevenLabs 试听 Henry 的声音，或下载 n8n 工作流。生成自己的 MP3 需要 ElevenLabs 密钥并消耗积分。'],
-hear:['Hear Henry ↗︎','试听 Henry ↗︎'],download:['Get n8n workflow ↓','下载 n8n 工作流 ↓'],
-how:['How do I turn this script into an MP3?','如何用这段稿件生成 MP3？'],
-steps:['Download the JSON and use Import from File in a blank n8n workflow. In Configure input, paste your Chinese text into article, clear rssUrl and run preview. Check Read script preview. Connect your ElevenLabs Header Auth credential with Text to Speech permission, select speak and run once. Open Download MP3 → View to listen. Leave the clock disabled.','下载 JSON，在 n8n 新工作流中选择 Import from File。在 Configure input 的 article 里粘贴中文原文，清空 rssUrl，以 preview 运行。核对 Read script preview 后，连接有文字转语音权限的 ElevenLabs Header Auth 凭据，切换到 speak，执行一次。在 Download MP3 中点 View 试听。保持定时任务关闭。'],
-check:['What should I check before recording?','配音前还需要检查什么？'],
-limits:['This text preview follows the manual article path in workflow v1.0.0. It handles common formats, not every number or name. Check technical terms, units and figures yourself. Mandarin scripts are limited to 1,200 characters. The preview does not translate or generate audio. No API key is needed here.','此工具沿用 v1.0.0 工作流手动输入文章时的文字处理规则。只覆盖常见格式，专有名词、单位及数字请人工复核。讲稿上限 1,200 个字符。此处仅预览文字，无需密钥，不会翻译或生成音频。'],
-disclose:['Henry AI Lab provides the default voice and may earn rewards when it is used. You can switch voices in n8n.','Henry AI Lab 提供默认音色，使用时创作者可能获得收益。可在 n8n 中更换音色。'],dev:['Python & Node.js starter kit ↗︎','Python 和 Node.js 工具包 ↗︎']};
-let zh=/^zh/i.test(navigator.language),timer;
-const txt=(en,cn)=>zh?cn:en;
-function prepare(input){
+const $=id=>document.getElementById(id),size=s=>Array.from(s).length;
+const samples={
+ tech:'为什么 AI 回答问题时，文字会一个个跳出来？\n\n有些应用会把模型生成的内容分批传给你。假设从点下发送到看见第一个字，只等了半秒，这半秒就是你感受到的首字延迟。',
+ courses:'一度电，就是 1 kWh。上个月，家里用了八十度电，这个月少用了十度。\n\n用节省的十度电除以上个月的八十度，就能算出用电量下降了 12.5%。',
+ articles:'2027-03-08，清晨六点，第一班船离开了码头。\n\n过去，人们靠汽笛声判断时间。今天，手机上的时刻表精确到分钟。可住在河边的人，还是习惯在汽笛声里醒来。',
+ ads:'地铁进站，车厢里响起熟悉的轰鸣。戴上耳机，按下降噪键。\n\n听，前奏里那一声轻轻的换气。把通勤的十分钟，留给一首歌。'
+};
+const buttons=[...document.querySelectorAll('[data-id]')],cards=[...document.querySelectorAll('.card')];
+let zh=/^zh/i.test(navigator.language),current='tech',last='',prepared='',timer;
+const tr=(en,cn)=>zh?cn:en;
 function clean(s) {
   return String(s || '').replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ')
     .replace(/<br\s*\/?>|<\/(?:p|div|li|h[1-6])>/gi,'\n')
     .replace(/<\/?[a-z][^>]*>/gi,' ').replace(/&nbsp;|&#160;/gi,' ')
     .replace(/&amp;/gi,'&').replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'")
     .replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/[ \t]+/g,' ')
-    .replace(/[ \t]*\r?\n\s*/g,'\n').trim();
+    .replace(/[ \t]*\r?\n[ \t]*/g,'\n').trim();
 }
 
-const src={article:clean(input)};
-if(Array.from(src.article).length<8)throw Error('short');
-if(Array.from(src.article).length>12000)throw Error('long');
-const script=src.article;
+function preview(raw){
+const script=clean(raw);
+if(size(script)<8)throw Error('short');
+if(size(script)>12000)throw Error('long');
+
 const digits = n=>String(n).replace(/\d/g,x=>'零一二三四五六七八九'[Number(x)]);
 function integer(n){
   if(n<10)return digits(n);
@@ -81,7 +158,7 @@ function date(year,month,day) {
   if(test.getUTCFullYear()!==y || test.getUTCMonth()+1!==m || test.getUTCDate()!==d) throw Error('Invalid calendar date.');
   return digits(year)+'年'+integer(m)+'月'+integer(d)+'日';
 }
-const text=script.normalize('NFKC')
+const text=script.replace(/[０-９％．Ａ-Ｚａ-ｚ]/g,c=>c.normalize('NFKC'))
   .replace(/(^|[^\d])((?:19|20)\d\d)[\/.-](\d{1,2})[\/.-](\d{1,2})(?!\d)/g,(_,p,y,m,d)=>p+date(y,m,d))
   .replace(/((?:19|20)\d\d)年(\d{1,2})月(\d{1,2})[日号]/g,(_,y,m,d)=>date(y,m,d))
   .replace(/(^|[^\d])((?:19|20)\d\d)年/g,(_,p,y)=>p+digits(y)+'年')
@@ -91,40 +168,118 @@ const text=script.normalize('NFKC')
   .replace(/\b(AI|API|CPU|GPU|USB|RSS|PDF|MP3|SSD)\b/g,v=>v.split('').join(' '))
   .replace(/[ \t]+/g,' ').trim();
 const characters=Array.from(text).length;
-let reason='';
-if (characters>1200) reason='Shorten to 1,200 characters or use translate mode to make a short brief.';
-if (!/[\u3400-\u9fff]/.test(text)) reason='Choose translate for an English article.';
-if (/https?:\/\/|\x60{3}|<[^>]+>|\[[^\]]{1,100}\]/i.test(text)) reason='Remove links, markup and direction tags before speech.';
+if(characters>12000)throw Error('Shorten the prepared script to 12000 characters.');
 
-return {text,characters,reason};
+const pieces=[];
+function split(p){
+  let rest=p.trim();
+  while(size(rest)>1000){
+    const head=Array.from(rest).slice(0,1000).join('');
+    let cut=Math.max(...['。','！','？','；','\n'].map(c=>head.lastIndexOf(c)));
+    if(cut<300)cut=Math.max(head.lastIndexOf('，'),head.lastIndexOf('、'),head.lastIndexOf(' '));
+    const chunk=cut>0?head.slice(0,cut+1):head;
+    pieces.push(chunk.trim());
+    rest=rest.slice(chunk.length).trim();
+  }
+  if(rest)pieces.push(rest);
 }
-function render(){
- clearTimeout(timer);el('copy').textContent=txt(...words.copy);
- const raw=el('input').value, out=el('out'), note=el('note');
- out.replaceChildren();el('size').textContent='';el('copy').disabled=true;
- el('len').textContent=Array.from(raw).length+txt(' chars',' 字');
- samples.forEach((s,i)=>el('s'+i).setAttribute('aria-pressed',String(raw===s)));
- note.className='warn';
- if(!raw.trim()){note.textContent=txt('Paste Chinese text to begin.','请粘贴中文原文。');note.className='';return}
- try{
- const {text,characters,reason}=prepare(raw);
- const exp=/负?百分之[一二三四五六七八九十零百点]+|[零一二三四五六七八九]{4}年(?:[一二三四五六七八九十]+月[一二三四五六七八九十]+日)?|千瓦时|\b(?:A I|A P I|C P U|G P U|U S B|R S S|P D F|M P 3|S S D)\b/g;
+for(const p of text.split(/\n[ \t]*\n+/))split(p);
+if(!pieces.length||pieces.length>12) throw Error('Provide 1 to 12 chapters. Split a large course into smaller projects.');
+
+return {text,pieces};
+}
+const exp=/负?百分之[一二三四五六七八九十零百点]+|[零一二三四五六七八九]{4}年(?:[一二三四五六七八九十]+月[一二三四五六七八九十]+日)?|千瓦时|\b(?:A I|A P I|C P U|G P U|U S B|R S S|P D F|M P 3|S S D)\b/g;
+function display(p,part){
  let pos=0;
- for(const m of text.matchAll(exp)){out.append(text.slice(pos,m.index));const tag=document.createElement('mark');tag.textContent=m[0];out.append(tag);pos=m.index+m[0].length}
- out.append(text.slice(pos));el('size').textContent=characters+' / 1,200';
- if(reason){note.textContent=reason.startsWith('Shorten')?txt('Shorten to 1,200 characters.','请缩短到 1,200 字以内。'):reason.startsWith('Choose')?txt('Use Chinese text for this preview.','请使用中文稿件。'):txt('Remove links and direction tags.','请移除网址和提示标签。');return}
- note.className='';note.textContent=txt('Check names and numbers.','请复核人名和数字。');el('copy').disabled=false;
- }catch(e){note.textContent=e.message==='short'?txt('Enter at least 8 characters.','请至少输入 8 个字符。'):e.message==='long'?txt('Select up to 12,000 characters.','原文最多 12,000 个字符。'):txt('Check the calendar date.','请检查日期是否有效。')}
+ for(const m of part.matchAll(exp)){p.append(part.slice(pos,m.index));const mark=document.createElement('mark');mark.textContent=m[0];p.append(mark);pos=m.index+m[0].length}
+ p.append(part.slice(pos))
 }
-function ui(){
- document.documentElement.lang=zh?'zh':'en';el('lang').textContent=txt('中文','English');
- for(const [id,w] of Object.entries(words))el(id).textContent=txt(...w);
- el('input').placeholder=txt('Paste Chinese text here…','在这里粘贴中文文稿…');render()
+function show(){
+ clearTimeout(timer);
+ const raw=$('input').value,out=$('out'),warn=$('notice');
+ $('copyText').textContent=tr('Copy all','复制全文');
+ $('undo').hidden=!last;
+ $('size').textContent=size(raw).toLocaleString('en-US')+' / 12,000';
+ prepared='';out.replaceChildren();warn.textContent='';$('len').textContent='';$('sum').textContent='';$('copy').disabled=$('save').disabled=true;
+ if(!raw.trim()){out.textContent=tr('Your reading script will appear here.','输入原稿后，这里会显示朗读稿。');return}
+ try{
+ if(size(raw)>12000)throw Error('long');
+ let {text,pieces}=preview(raw);
+ let bad=[],total=0;
+ pieces.forEach((part,i)=>{
+ const count=size(part);total+=count;
+ const p=document.createElement('p'),b=document.createElement('b');
+ b.textContent=String(i+1).padStart(2,'0')+'   /   '+count+tr(' CHARS',' 字符');p.append(b);
+ display(p,part);out.append(p);
+ const han=(part.match(/[\u3400-\u9fff]/g)||[]).length;
+ if(!han||(part.match(/[a-z]/gi)||[]).length>han*4||/https?:\/\/|www\.|\x60{3}|<[^>]+>|\[[^\]]+\]|\d\s*%/i.test(part))bad.push(i+1);
+ });
+ $('sum').textContent=pieces.length+tr(pieces.length===1?' chapter':' chapters',' 章')+' · '+tr('Check names and units','请复核名称和单位');
+ $('len').textContent=total.toLocaleString('en-US')+tr(' chars',' 字符');
+ const alerts=[];
+ if(bad.length)alerts.push(tr('Check chapter(s) '+bad.join(', ')+' for non-Chinese text, links, markup or unsupported percentages.','请检查第 '+bad.join('、')+' 章的中文内容、链接、提示标签或未转换的百分比。'));
+ if(total>3000)alerts.push(tr('Over the default 3,000-character batch limit. Record one chapter at a time.','超过默认每批 3,000 字符的录制上限，建议逐章配音。'));
+ if(!bad.length){prepared=text;$('copy').disabled=$('save').disabled=false}
+ warn.textContent=alerts.join(' ');
+ }catch(e){
+ warn.textContent=e.message==='short'?tr('Enter at least 8 characters.','请至少输入 8 个字符。'):e.message.includes('12 chapters')?tr('More than 12 chapters. Split your script into batches.','分章超过 12 章，请分批处理。'):e.message.includes('calendar')?tr('Check the calendar date.','请检查日期是否有效。'):tr('Limit your source and prepared script to 12,000 characters each.','请将原稿和转换后的讲稿分别控制在 12,000 字符内。');
+ }
 }
-el('lang').onclick=()=>{zh=!zh;ui()};
-samples.forEach((s,i)=>el('s'+i).onclick=()=>{el('input').value=s;render()});
-el('input').oninput=render;el('clear').onclick=()=>{el('input').value='';render();el('input').focus()};
-el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('out').textContent);el('copy').textContent=txt('Copied ✓','已复制 ✓')}catch{const r=document.createRange();r.selectNodeContents(el('out'));let s=window.getSelection();s.removeAllRanges();s.addRange(r);el('copy').textContent=txt('Select Copy','请手动复制')}timer=setTimeout(()=>el('copy').textContent=txt(...words.copy),2100)};
-for(let i=0;i<49;i++){const x=i/48,h=2+40*(Math.exp(-70*(x-.28)**2)+.7*Math.exp(-55*(x-.68)**2))*(.23+.77*Math.abs(Math.sin(1.23*i)));const l=document.createElementNS('http://www.w3.org/2000/svg','path');l.setAttribute('d','M'+(i*5+2)+' '+(47-h)+'v'+(2*h));l.setAttribute('stroke',i<24?'#0b7568':'#26b599');l.setAttribute('stroke-width','3');l.setAttribute('stroke-linecap','round');el('wave').append(l)}
-el('input').value=samples[0];ui()
-</script></body></html>
+function route(){
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===current)));
+ const tech=current==='tech',ad=current==='ads',course=current==='courses';
+ $('use').textContent=tech?tr('Turn notes into a Mandarin explainer','把技术笔记做成普通话解说'):ad?tr('Make a 15-second product ad','制作 15 秒产品广告'):course?tr('Record your course one lesson at a time','逐章录制，修改哪一章就补录哪一章'):tr('Turn a Chinese article into MP3s','把中文长文变成分段音频');
+ $('tip').textContent=tech||ad?tr('Open ElevenLabs and enter your own brief. Generation uses credits.','进入 ElevenLabs 后自行填写素材，生成作品会消耗积分。'):tr('Free n8n template. Speech requires an ElevenLabs key and credits.','n8n 模板免费。录音需 ElevenLabs 密钥和积分。');
+ $('go').href=tech?cards[0].href:ad?cards[2].href:$('download').href;
+ $('go').textContent=tech?tr('Open narrator ↗︎','打开解说模板 ↗︎'):ad?tr('Open ad studio ↗︎','打开广告模板 ↗︎'):tr('Download n8n v2.1 ↓','下载 n8n 分章版 ↓');
+}
+function sample(id){
+ const raw=$('input').value;
+ if(raw.trim()&&!Object.values(samples).includes(raw))last=raw;
+ current=id;$('input').value=samples[id];route();show();
+}
+function fromHash(){const name=location.hash.slice(1);if(Object.hasOwn(samples,name))sample(name)}
+for(const b of buttons)b.onclick=()=>{sample(b.dataset.id);try{history.replaceState(null,'','#'+current)}catch{}};
+window.addEventListener('hashchange',fromHash);
+$('input').oninput=show;
+$('clear').onclick=()=>{if($('input').value.trim())last=$('input').value;$('input').value='';show();$('input').focus()};
+$('undo').onclick=()=>{const v=$('input').value;$('input').value=last;last=Object.values(samples).includes(v)?'':v;show()};
+$('copy').onclick=async()=>{
+ if(!prepared)return;const text=prepared;
+ try{await navigator.clipboard.writeText(text)}catch{
+ const x=document.createElement('textarea');x.value=text;x.style.position='fixed';x.style.top='0';document.body.append(x);x.select();
+ let ok=false;try{ok=document.execCommand('copy')}catch{}x.remove();$('copy').focus();
+ if(!ok){$('notice').textContent=tr('Copy unavailable. Use TXT to save the script.','浏览器未允许复制，请点 TXT 保存讲稿。');return}
+ }
+ $('copyText').textContent=tr('Copied','已复制');clearTimeout(timer);timer=setTimeout(()=>$('copyText').textContent=tr('Copy all','复制全文'),1800);
+};
+$('save').onclick=()=>{if(!prepared)return;const a=document.createElement('a'),url=URL.createObjectURL(new Blob([prepared],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='Henry-'+current+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)};
+const audio=$('clip');
+function soundState(){
+ const on=!audio.paused&&!audio.error;
+ $('listenTitle').textContent=audio.error?tr('Sample unavailable · Listen below','样音暂不可用，请点下方链接'):on?tr('Pause sample','暂停试听'):tr('Play course sample','试听课程样音');
+ $('play').setAttribute('aria-label',$('listenTitle').textContent);$('play').disabled=!!audio.error;
+ $('shape').setAttribute('d',on?'M6 5H10V19H6ZM14 5H18V19H14Z':'M7 4L20 12 7 20Z');
+}
+$('play').onclick=async()=>{if(!audio.paused){audio.pause();return}try{await audio.play()}catch{soundState();$('listenTitle').textContent=tr('Listen on ElevenLabs below','请从下方链接试听')}};
+audio.onplay=audio.onpause=audio.onerror=soundState;
+audio.ontimeupdate=()=>{const pos=audio.currentTime/(audio.duration||4.85);$('cursor').setAttribute('visibility',pos>0&&pos<1?'visible':'hidden');$('cursor').setAttribute('transform','translate('+530*pos+' 0)');$('clock').textContent='0:0'+Math.round(audio.currentTime)+' / 0:05'};
+audio.onended=()=>{audio.currentTime=0;soundState()};
+for(let j=0;j<=40;j++){
+ const line=document.createElementNS('http://www.w3.org/2000/svg','path');let d='';const v=j/40;
+ for(let x=0;x<=530;x+=2){let u=x/530,amp=Math.sin(Math.PI*u)**1.7;
+ const y=67+amp*(42*Math.sin(u*14-1.8+v*3.4)+16*Math.cos(u*26-3-v*5.5)+8*Math.sin(v*5+u*8))+5*Math.sin(15*u-v*5);
+ d+=(x?'L':'M')+x+' '+y.toFixed(2)}
+ line.setAttribute('d',d);line.setAttribute('opacity',.22+.55*Math.pow(Math.abs(2*v-1),3));line.setAttribute('stroke-width',j%10===0?1.3:.8);$('lines').append(line)
+}
+function translate(){
+ document.documentElement.lang=zh?'zh-CN':'en';
+ for(const e of document.querySelectorAll('[data-z]')){if(!e.dataset.en)e.dataset.en=e.textContent;e.textContent=tr(e.dataset.en,e.dataset.z)}
+ $('lang').textContent=tr('中文','EN');$('input').placeholder=tr('Paste Chinese text. Separate chapters with a blank line.','粘贴中文原稿，章节之间空一行。');
+ document.querySelector('.tabs').setAttribute('aria-label',tr('Sample scripts','场景示例'));$('save').setAttribute('aria-label',tr('Save as TXT','保存 TXT 讲稿'));
+ soundState();route();show()
+}
+$('lang').onclick=()=>{zh=!zh;translate()};
+$('input').value=samples.tech;fromHash();translate();
+</script>
+</body></html>
